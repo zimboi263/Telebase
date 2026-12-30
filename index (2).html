@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telebase — Every Laugh, One Place | Comedy Interface — $10/month</title>
+<meta name="description" content="Telebase is a visual comedy interface — browse and search stand-up specials, comedy films, sitcoms, sketch, animated comedy, legends and late night in one place. Membership is $10/month.">
+<style>
+:root{--bg:#fff8ec;--ink:#1c1408;--muted:#6b5d45;--accent:#e8590c;--gold:#f59f00;--card:#fff;--line:#f0e2c8}
+@media(prefers-color-scheme:dark){:root{--bg:#171106;--ink:#fff3d6;--muted:#c9b48a;--card:#241a0c;--line:#3a2c14}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.5px}.logo span{color:var(--accent)}
+.pill{background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.hero{background:linear-gradient(135deg,rgba(232,89,12,.88),rgba(245,159,0,.82) 55%,rgba(255,212,59,.85)),url(stage.jpg) center/cover;border-radius:24px;padding:34px 26px;color:#2a1600}
+.hero h1{margin:0 0 8px;font-size:clamp(32px,6vw,54px);line-height:1.02;letter-spacing:-1px}
+.hero p{margin:0;font-size:17px;max-width:560px}
+.toggle{display:flex;gap:8px;margin:22px 0 6px;flex-wrap:wrap}
+.toggle button,.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+.toggle button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.on{background:var(--ink);color:var(--bg)}
+.note{color:var(--muted);font-size:14px;margin:8px 0 0}
+.controls{display:flex;gap:10px;margin:20px 0 14px;flex-wrap:wrap}
+input{flex:1;min-width:200px;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+.surprise{background:var(--gold);border:0;border-radius:14px;padding:13px 18px;font-weight:800;cursor:pointer;color:#2a1600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.art{height:120px;display:flex;align-items:center;justify-content:center;font-size:52px}
+.body{padding:14px}.cat{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+h3{margin:5px 0 6px;font-size:18px}.desc{color:var(--muted);font-size:14px;margin:0 0 12px;line-height:1.45}
+.add{width:100%;padding:10px;border-radius:11px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.add.saved{background:var(--accent);color:#fff}
+.spot{margin-top:34px;background:var(--card);border:2px dashed var(--gold);border-radius:20px;padding:22px}
+.spot h2{margin:0 0 6px}.empty{color:var(--muted)}
+</style></head><body><div class="wrap">
+<header><div class="logo">Tele<span>base</span> 😂</div><div class="pill">$10/month</div></header>
+<section class="hero"><h1>Every laugh.<br>One place.</h1>
+<p id="heroSub">Stand-up, sitcoms, sketch and comedy films — every kind of comedy, gathered in one visual interface to browse, search, and build your list.</p><p style="margin-top:18px"><a href="#pricing" style="background:#1c1408;color:#fff8ec;padding:13px 20px;border-radius:999px;font-weight:800;text-decoration:none">Join Telebase — $10/month</a></p></section>
+
+
+
+<div class="controls"><input id="q" type="search" placeholder="Search comedy…" oninput="render()">
+<button class="surprise" onclick="surprise()">🎲 Surprise Me</button></div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<section class="spot"><h2>⭐ My List <span id="count"></span></h2>
+<p class="empty" id="listText">Nothing saved yet — tap “+ My List” on anything that makes you laugh.</p></section>
+<section class="spot" id="pricing"><h2>Telebase Membership — $10/month</h2>
+<p>One plan, billed monthly, cancel anytime. The full comedy catalog, all 7 categories, search, Surprise Me, and My List.</p>
+<p><strong>Subscribe · $10/mo</strong></p></section>
+<section class="spot"><h2>About this comedy interface</h2>
+<p>Telebase is a visual interface for comedy — a single, image-led home where stand-up specials, comedy films, sitcoms, sketch and improv, animated comedy, comedy legends, and late night are gathered in one place to browse, search, and save.</p></section>
+</div>
+<script>
+const TITLES=[
+["🎤","Stand-Up Specials","Eddie Murphy: Raw","The landmark 1987 special — bold, electric, still quoted today.","#ffe3e3"],
+["🎤","Stand-Up Specials","Dave Chappelle: Killin' Them Softly","The special that announced a generational voice.","#fff3bf"],
+["🎤","Stand-Up Specials","Richard Pryor: Live in Concert","The blueprint. Every stand-up after him studied this.","#ffe8cc"],
+["🎬","Comedy Films","Coming to America","A prince, a barbershop, and a dozen unforgettable characters.","#d3f9d8"],
+["🎬","Comedy Films","Friday","One day, one porch, endless lines people still repeat.","#e5dbff"],
+["🎬","Comedy Films","The Hangover","A Vegas morning-after mystery that defined a decade.","#c5f6fa"],
+["📺","Sitcoms","The Fresh Prince of Bel-Air","West Philadelphia to Bel-Air — heart and punchlines.","#fff3bf"],
+["📺","Sitcoms","Seinfeld","A show about nothing that became everything.","#ffe3e3"],
+["📺","Sitcoms","Martin","Big characters, bigger catchphrases.","#d0ebff"],
+["🎭","Sketch & Improv","In Living Color","The sketch show that launched a comedy generation.","#e5dbff"],
+["🎭","Sketch & Improv","Chappelle's Show","Sketch at its sharpest and most fearless.","#ffe8cc"],
+["🎭","Sketch & Improv","Key & Peele","Two masters of the perfectly built sketch.","#d3f9d8"],
+["🌀","Animated Comedy","The Boondocks","Satire with teeth, drawn like nothing else.","#c5f6fa"],
+["🌀","Animated Comedy","The Simpsons","Springfield — the longest-running joke in TV history.","#fff3bf"],
+["👑","Comedy Legends","The Bernie Mac Show","“America!” — a legend raising kids his way.","#ffe3e3"],
+["👑","Comedy Legends","Sanford and Son","Redd Foxx, a junkyard, and perfect timing.","#d0ebff"],
+["🌙","Late Night","The Tonight Show Starring Johnny Carson","The desk every host since has measured against.","#e5dbff"],
+["🌙","Late Night","Def Comedy Jam","The stage that broke a generation of stand-ups.","#ffe8cc"]];
+const CATS=["All",...new Set(TITLES.map(t=>t[1]))];
+let cat="All", saved=new Set();
+const chips=document.getElementById('chips');
+CATS.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='All'?' on':'');b.textContent=c;
+b.onclick=()=>{cat=c;[...chips.children].forEach(x=>x.classList.toggle('on',x.textContent===c));render()};chips.appendChild(b)});
+function render(){const q=document.getElementById('q').value.toLowerCase();
+const list=TITLES.filter(t=>(cat==='All'||t[1]===cat)&&(t[2]+t[1]+t[3]).toLowerCase().includes(q));
+document.getElementById('grid').innerHTML=list.length?list.map(t=>{const i=TITLES.indexOf(t);return `
+<article class="card"><div class="art" style="background:${t[4]}">${t[0]}</div><div class="body">
+<div class="cat">${t[1]}</div><h3>${t[2]}</h3><p class="desc">${t[3]}</p>
+<button class="add ${saved.has(i)?'saved':''}" onclick="toggleSave(${i})">${saved.has(i)?'✓ In My List':'+ My List'}</button>
+</div></article>`}).join(''):'<p class="empty">No matches — try another search.</p>';
+document.getElementById('count').textContent=saved.size?`(${saved.size})`:'';
+document.getElementById('listText').textContent=saved.size?[...saved].map(i=>TITLES[i][2]).join(' · ')
+:'Nothing saved yet — tap “+ My List” on anything that makes you laugh.';}
+function toggleSave(i){saved.has(i)?saved.delete(i):saved.add(i);render()}
+function surprise(){const t=TITLES[Math.floor(Math.random()*TITLES.length)];
+document.getElementById('q').value=t[2];cat='All';
+[...chips.children].forEach(x=>x.classList.toggle('on',x.textContent==='All'));render();
+window.scrollTo({top:document.getElementById('grid').offsetTop-20,behavior:'smooth'});}
+render();
+</script></body></html>
