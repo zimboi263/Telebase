@@ -1,700 +1,95 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<meta name="description" content="Telebase is a visual interface for documentaries — browse and search racketeering, espionage, sports, championship teams, celebrities & icons, nature and history documentaries in one place. Membership is $10/month." />
-<meta name="keywords" content="documentaries, documentary streaming, visual interface, watch documentaries, racketeering documentaries, espionage documentaries, sports documentaries, championship teams, celebrity documentaries, Telebase" />
-<meta name="author" content="Telebase" />
-<meta name="robots" content="index, follow" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Telebase" />
-<meta property="og:title" content="Telebase — Every Documentary, One Place | $10/month" />
-<meta property="og:description" content="A visual documentary interface: every kind of documentary in one place to browse, search and save. One membership — $10/month." />
-<meta property="og:image" content="hero.jpg" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Telebase — Every Documentary, One Place" />
-<meta name="twitter:description" content="Browse documentaries by category in a visual interface. Telebase membership is $10/month." />
-<meta name="twitter:image" content="hero.jpg" />
-<link rel="icon" href="data:," />
-<title>Telebase — Every Documentary, One Place | Documentary Interface — $10/month</title>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "name": "Telebase",
-      "description": "Telebase is a visual interface for documentaries — every kind of documentary ever made, gathered in one place to browse, search, and build a watchlist.",
-      "potentialAction": { "@type": "SearchAction", "target": { "@type": "EntryPoint", "urlTemplate": "#browse?q={search_term_string}" }, "query-input": "required name=search_term_string" }
-    },
-    {
-      "@type": "Organization",
-      "name": "Telebase",
-      "description": "A subscription documentary interface covering racketeering, espionage, sports, championship teams, celebrities and icons, nature, and history."
-    },
-    {
-      "@type": "Product",
-      "name": "Telebase Membership",
-      "description": "Subscription access to Telebase — a visual interface for browsing and searching documentaries across 7 categories, with Spotlight picks, curated collections, and My List.",
-      "category": "Documentary streaming subscription",
-      "brand": { "@type": "Brand", "name": "Telebase" },
-      "offers": {
-        "@type": "Offer",
-        "price": "10.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "priceSpecification": { "@type": "UnitPriceSpecification", "price": "10.00", "priceCurrency": "USD", "billingDuration": "P1M", "unitText": "MON" }
-      }
-    },
-    {
-      "@type": "ItemList",
-      "name": "Telebase Documentary Catalog — First Edition",
-      "numberOfItems": 20,
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "The Last Dance — Championship Teams documentary" },
-        { "@type": "ListItem", "position": 2, "name": "Fear City: New York vs. the Mafia — Racketeering documentary" },
-        { "@type": "ListItem", "position": 3, "name": "Citizenfour — Espionage documentary" },
-        { "@type": "ListItem", "position": 4, "name": "Cocaine Cowboys — Racketeering documentary" },
-        { "@type": "ListItem", "position": 5, "name": "Senna — Sports documentary" },
-        { "@type": "ListItem", "position": 6, "name": "Amy — Celebrities & Icons documentary" },
-        { "@type": "ListItem", "position": 7, "name": "Summer of Soul — Celebrities & Icons documentary" },
-        { "@type": "ListItem", "position": 8, "name": "Apollo 11 — History & Space documentary" }
-      ]
-    }
-  ]
-}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telebase — Every Laugh, One Place | Comedy Interface — $10/month</title>
+<meta name="description" content="Telebase is a visual comedy interface — browse and search stand-up specials, comedy films, sitcoms, sketch, animated comedy, legends and late night in one place. Membership is $10/month.">
 <style>
-  :root{
-    --bg:#faf8f4; --surface:#ffffff; --surface2:#f1ede4; --ink:#171310; --muted:#5c554b; --line:#e3ddd0;
-    --accent:#c2410c; --accent-ink:#ffffff; --gold:#b45309; --chip:#171310; --chip-ink:#faf8f4;
-    --card-shadow:0 1px 2px rgba(23,19,16,.06),0 10px 30px rgba(23,19,16,.07);
-    --hero-ink:#fff7e8;
-    --c-racket:#7c2d12; --c-espion:#0f3b3a; --c-sports:#7f1d1d; --c-champ:#991b1b; --c-celeb:#6d28d9;
-    --c-nature:#14532d; --c-history:#1e3a5f;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0f0d0a; --surface:#1a1712; --surface2:#24201a; --ink:#f3ecdf; --muted:#b8ad9c; --line:#332d24;
-      --accent:#f97316; --accent-ink:#1a0f05; --gold:#fbbf24; --chip:#f3ecdf; --chip-ink:#171310;
-      --card-shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
-      --c-racket:#431407; --c-espion:#04201f; --c-sports:#450a0a; --c-champ:#450a0a; --c-celeb:#2e1065;
-      --c-nature:#052e16; --c-history:#0b1e38;
-    }
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  button{font:inherit;cursor:pointer}
-  img{max-width:100%;display:block}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:root{--bg:#fff8ec;--ink:#1c1408;--muted:#6b5d45;--accent:#e8590c;--gold:#f59f00;--card:#fff;--line:#f0e2c8}
+@media(prefers-color-scheme:dark){:root{--bg:#171106;--ink:#fff3d6;--muted:#c9b48a;--card:#241a0c;--line:#3a2c14}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.5px}.logo span{color:var(--accent)}
+.pill{background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.hero{background:linear-gradient(135deg,rgba(232,89,12,.88),rgba(245,159,0,.82) 55%,rgba(255,212,59,.85)),url(stage.jpg) center/cover;border-radius:24px;padding:34px 26px;color:#2a1600}
+.hero h1{margin:0 0 8px;font-size:clamp(32px,6vw,54px);line-height:1.02;letter-spacing:-1px}
+.hero p{margin:0;font-size:17px;max-width:560px}
+.toggle{display:flex;gap:8px;margin:22px 0 6px;flex-wrap:wrap}
+.toggle button,.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+.toggle button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.on{background:var(--ink);color:var(--bg)}
+.note{color:var(--muted);font-size:14px;margin:8px 0 0}
+.controls{display:flex;gap:10px;margin:20px 0 14px;flex-wrap:wrap}
+input{flex:1;min-width:200px;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+.surprise{background:var(--gold);border:0;border-radius:14px;padding:13px 18px;font-weight:800;cursor:pointer;color:#2a1600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.art{height:120px;display:flex;align-items:center;justify-content:center;font-size:52px}
+.body{padding:14px}.cat{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+h3{margin:5px 0 6px;font-size:18px}.desc{color:var(--muted);font-size:14px;margin:0 0 12px;line-height:1.45}
+.add{width:100%;padding:10px;border-radius:11px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.add.saved{background:var(--accent);color:#fff}
+.spot{margin-top:34px;background:var(--card);border:2px dashed var(--gold);border-radius:20px;padding:22px}
+.spot h2{margin:0 0 6px}.empty{color:var(--muted)}
+</style></head><body><div class="wrap">
+<header><div class="logo">Tele<span>base</span> 😂</div><div class="pill">$10/month</div></header>
+<section class="hero"><h1>Every laugh.<br>One place.</h1>
+<p id="heroSub">Stand-up, sitcoms, sketch and comedy films — every kind of comedy, gathered in one visual interface to browse, search, and build your list.</p><p style="margin-top:18px"><a href="#pricing" style="background:#1c1408;color:#fff8ec;padding:13px 20px;border-radius:999px;font-weight:800;text-decoration:none">Join Telebase — $10/month</a></p></section>
 
-  /* Top bar */
-  .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .topbar-in{display:flex;align-items:center;gap:18px;height:58px}
-  .wordmark{font-family:"Anton",sans-serif;font-size:22px;letter-spacing:.06em;text-decoration:none}
-  .wordmark em{font-style:normal;color:var(--accent)}
-  .topnav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-  .topnav a{text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 10px;border-radius:999px;color:var(--muted)}
-  .topnav a:hover{color:var(--ink);background:var(--surface2)}
-  .listcount{font-size:12.5px;font-weight:700;background:var(--surface2);border:1px solid var(--line);padding:6px 10px;border-radius:999px;white-space:nowrap}
-  @media(max-width:640px){.topnav a{padding:8px 6px;font-size:12.5px}.listcount{display:none}}
 
-  /* Hero */
-  .hero{position:relative;isolation:isolate;overflow:hidden;background:#100d0a;color:var(--hero-ink)}
-  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;z-index:-2}
-  .hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,8,6,.42) 0%,rgba(10,8,6,.18) 38%,rgba(10,8,6,.86) 100%)}
-  .hero-in{padding:64px 0 44px}
-  .hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;background:rgba(0,0,0,.45);border:1px solid rgba(255,247,232,.28);padding:7px 12px;border-radius:999px}
-  .hero-kicker i{width:7px;height:7px;border-radius:50%;background:#fb923c;display:inline-block}
-  h1.masthead{font-family:"Anton",sans-serif;font-size:clamp(64px,13vw,148px);line-height:.92;letter-spacing:.01em;margin:18px 0 6px;text-transform:uppercase}
-  h1.masthead span{color:#fb923c}
-  .hero-sub{font-family:"Newsreader",serif;font-size:clamp(20px,3.4vw,29px);line-height:1.35;max-width:640px;margin:10px 0 0;color:#ffedd5}
-  .hero-sub strong{color:#fff}
-  .searchbar{margin-top:26px;display:flex;gap:10px;max-width:680px;flex-wrap:wrap}
-  .searchbox{flex:1 1 300px;display:flex;align-items:center;gap:10px;background:#fff;color:#171310;border-radius:14px;padding:6px 6px 6px 16px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
-  .searchbox svg{flex:none}
-  .searchbox input{flex:1;border:0;outline:0;font:inherit;font-size:16px;background:transparent;color:#171310;min-width:0}
-  .searchbox button{background:#c2410c;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:800}
-  .btn-ghost{background:rgba(0,0,0,.5);color:#fff7e8;border:1px solid rgba(255,247,232,.4);border-radius:14px;padding:13px 16px;font-weight:700}
-  .btn-ghost:hover{background:rgba(0,0,0,.7)}
-  .hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-  .hstat{background:rgba(0,0,0,.48);border:1px solid rgba(255,247,232,.22);border-radius:12px;padding:10px 14px}
-  .hstat b{font-size:19px;display:block;line-height:1}
-  .hstat span{font-size:12px;color:#fed7aa;font-weight:600}
 
-  /* Sections */
-  section{padding:38px 0 6px}
-  .sec-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-  .sec-head h2{font-family:"Anton",sans-serif;font-size:clamp(26px,4.6vw,38px);letter-spacing:.02em;margin:0;text-transform:uppercase;line-height:1}
-  .sec-head p{margin:4px 0 0;color:var(--muted);font-size:15px;max-width:560px}
-  .sec-head .spacer{flex:1}
-
-  /* Category tiles */
-  .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  @media(max-width:900px){.cats{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:460px){.cats{grid-template-columns:1fr 1fr;gap:9px}}
-  .cat{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:16px;overflow:hidden;text-align:left;padding:0;box-shadow:var(--card-shadow);transition:transform .15s ease, border-color .15s ease}
-  .cat:hover{transform:translateY(-2px)}
-  .cat[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:1px}
-  .cat .cat-img{height:104px;width:100%;object-fit:cover}
-  .cat .cat-body{padding:13px 14px 14px}
-  .cat h3{margin:0;font-size:16.5px;line-height:1.2}
-  .cat p{margin:5px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
-  .cat .count{position:absolute;top:10px;right:10px;background:rgba(10,8,6,.78);color:#fff7e8;font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:999px}
-  .cat.type-only .cat-body{padding-top:16px}
-  .cat .glyph{font-size:26px;line-height:1;margin-bottom:8px}
-
-  /* Spotlight */
-  .spots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  @media(max-width:900px){.spots{grid-template-columns:1fr}}
-  .spot{border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--card-shadow);text-align:left;padding:0;display:flex;flex-direction:column}
-  .spot img{height:190px;width:100%;object-fit:cover}
-  .spot .s-body{padding:16px 17px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
-  .badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1.5px solid var(--accent);padding:4px 8px;border-radius:999px}
-  .spot h3{margin:2px 0 0;font-size:21px;line-height:1.15}
-  .spot p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;flex:1}
-  .spot .s-meta{font-size:13px;font-weight:700}
-
-  /* Controls */
-  .controls{position:sticky;top:58px;z-index:30;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--line)}
-  .pills{display:flex;gap:8px;flex-wrap:wrap}
-  .pill{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700}
-  .pill[aria-pressed="true"]{background:var(--chip);color:var(--chip-ink);border-color:var(--chip)}
-  .controls-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
-  .controls-row label{font-size:13px;font-weight:700;color:var(--muted)}
-  select{font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
-  .toggle{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 13px}
-  .toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  .resultline{font-size:13.5px;color:var(--muted);font-weight:600}
-
-  /* Grid cards */
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:10px}
-  @media(max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}}
-  @media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:400px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--card-shadow);display:flex;flex-direction:column;text-align:left;padding:0}
-  .poster{position:relative;aspect-ratio:4/3.1;overflow:hidden;border:0;padding:0;width:100%;text-align:left}
-  .poster img{width:100%;height:100%;object-fit:cover}
-  .poster-art{width:100%;height:100%;padding:16px 14px;display:flex;flex-direction:column;color:#fff;position:relative}
-  .poster-art::before{content:"";position:absolute;inset:0;background:
-    radial-gradient(120px 60px at 85% 8%, rgba(255,255,255,.20), transparent 70%),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 10px, transparent 10px 20px)}
-  .poster-art .perf{position:absolute;left:0;right:0;top:0;height:9px;background:radial-gradient(circle at 7px 50%, rgba(0,0,0,.55) 3px, transparent 3.5px);background-size:18px 9px;opacity:.5}
-  .poster-art .p-cat{position:relative;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.92;margin-top:6px}
-  .poster-art .p-title{position:relative;font-family:"Anton",sans-serif;font-size:clamp(20px,2.4vw,27px);line-height:1.04;text-transform:uppercase;margin-top:auto;max-width:95%}
-  .poster-art .p-year{position:relative;font-size:12.5px;font-weight:700;opacity:.9;margin-top:5px}
-  .award{position:absolute;top:10px;right:10px;z-index:2;background:#fbbf24;color:#451a03;font-size:10.5px;font-weight:800;letter-spacing:.05em;padding:4px 8px;border-radius:999px;text-transform:uppercase}
-  .card-body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .card-body h3{margin:0;font-size:16.5px;line-height:1.22}
-  .meta{font-size:12.5px;color:var(--muted);font-weight:600}
-  .desc{font-size:13.5px;color:var(--muted);line-height:1.5;margin:0;flex:1}
-  .card-actions{display:flex;gap:8px;margin-top:8px}
-  .btn-detail{flex:1;background:var(--chip);color:var(--chip-ink);border:0;border-radius:10px;padding:9px 10px;font-weight:800;font-size:13.5px}
-  .btn-save{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 11px;font-weight:800;font-size:13.5px}
-  .btn-save[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  .empty{border:1.5px dashed var(--line);border-radius:16px;padding:34px 20px;text-align:center;color:var(--muted);grid-column:1/-1}
-  .empty b{color:var(--ink);display:block;font-size:17px;margin-bottom:5px}
-
-  /* Collections */
-  .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  @media(max-width:720px){.cols{grid-template-columns:1fr}}
-  .col-card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:18px;box-shadow:var(--card-shadow);text-align:left;width:100%}
-  .col-card h3{margin:0 0 4px;font-size:18px}
-  .col-card p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.55}
-  .col-card .titles{font-size:13px;font-weight:700;line-height:1.7}
-  .col-card .go{margin-top:10px;display:inline-block;font-size:13.5px;font-weight:800;color:var(--accent)}
-
-  /* Pricing / subscription */
-  .pricing{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch}
-  @media(max-width:820px){.pricing{grid-template-columns:1fr}}
-  .pricing-copy{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:24px;box-shadow:var(--card-shadow)}
-  .pricing-copy h3{margin:0 0 10px;font-size:22px;line-height:1.2}
-  .pricing-copy p{margin:0 0 12px;color:var(--muted);line-height:1.65;font-size:15.5px}
-  .pricing-copy p:last-child{margin-bottom:0}
-  .plan{background:#171310;color:#fff7e8;border-radius:18px;padding:26px;box-shadow:0 18px 44px rgba(23,19,16,.28);display:flex;flex-direction:column}
-  @media (prefers-color-scheme: dark){.plan{background:#24201a;border:1px solid var(--line)}}
-  .plan-label{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fb923c}
-  .plan-price{display:flex;align-items:baseline;gap:8px;margin:12px 0 4px}
-  .plan-price b{font-family:"Anton",sans-serif;font-size:64px;line-height:1;letter-spacing:.01em}
-  .plan-price span{font-size:17px;font-weight:700;color:#fed7aa}
-  .plan-note{margin:0;color:#e7ddd0;font-size:14px;line-height:1.5}
-  .plan-list{list-style:none;margin:20px 0;padding:0;display:grid;gap:11px}
-  .plan-list li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
-  .plan-list li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:#c2410c;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;margin-top:1px}
-  .plan-cta{margin-top:auto;display:block;text-align:center;background:#f97316;color:#1a0f05;text-decoration:none;font-weight:900;padding:14px 16px;border-radius:12px;font-size:16px}
-  .plan-cta:hover{background:#fb923c}
-  .plan-fine{margin:12px 0 0;text-align:center;font-size:13px;color:#d6c9b8;line-height:1.5}
-  .about-seo{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
-  .about-seo p{color:var(--muted);line-height:1.7;font-size:15px;max-width:820px}
-
-  footer{margin-top:44px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px;line-height:1.6}
-  footer .f-title{font-family:"Anton",sans-serif;color:var(--ink);font-size:18px;letter-spacing:.05em;text-transform:uppercase}
-
-  /* Dialog */
-  dialog{border:0;padding:0;border-radius:20px;max-width:640px;width:calc(100% - 28px);background:var(--surface);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
-  dialog::backdrop{background:rgba(8,6,4,.62);backdrop-filter:blur(3px)}
-  .dlg-img{height:230px;width:100%;object-fit:cover}
-  .dlg-art{height:170px;padding:20px;color:#fff;position:relative;display:flex;flex-direction:column;justify-content:flex-end}
-  .dlg-art .p-title{font-family:"Anton",sans-serif;font-size:34px;text-transform:uppercase;line-height:1}
-  .dlg-body{padding:20px 22px 22px}
-  .dlg-body h3{margin:0;font-size:24px;line-height:1.15}
-  .dlg-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-  .chiplet{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:700}
-  .dlg-body p{color:var(--muted);line-height:1.65;font-size:15.5px;margin:8px 0}
-  .dlg-body p b{color:var(--ink)}
-  .dlg-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .dlg-actions .btn-detail{flex:0 1 auto;padding:11px 16px}
-  .dlg-close{position:absolute;top:12px;right:12px;background:rgba(10,8,6,.72);color:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:18px;line-height:1;z-index:3}
-  .dlg-wrap{position:relative}
-  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.cat{transition:none}}
-</style>
-</head>
-<body>
-
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="wordmark" href="#top">TELE<em>BASE</em></a>
-    <nav class="topnav" aria-label="Sections">
-      <a href="#categories">Categories</a>
-      <a href="#spotlight">Spotlight</a>
-      <a href="#browse">Browse all</a>
-      <a href="#collections">Collections</a>
-      <a href="#pricing" style="color:var(--accent);font-weight:800">Subscribe · $10/mo</a>
-    </nav>
-    <span class="listcount" id="listCount">★ My List · 0</span>
-  </div>
-</header>
-
-<div class="hero" id="top">
-  <img class="hero-img" src="hero.jpg" alt="Illustrated cinema with a film projector beaming frames of a basketball arena, a city skyline, a satellite over Earth, a concert stage, and a race car" />
-  <div class="hero-shade"></div>
-  <div class="wrap hero-in">
-    <span class="hero-kicker"><i></i> The home for documentaries</span>
-    <h1 class="masthead">Tele<span>base</span></h1>
-    <p class="hero-sub">Every kind of documentary ever made — <strong>racketeering and espionage, dynasties and championship teams, icons and untold true stories</strong> — gathered in one visual interface to browse, search, and build your watchlist.</p>
-    <p style="margin:16px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <a href="#pricing" style="background:#f97316;color:#1a0f05;text-decoration:none;font-weight:900;padding:12px 18px;border-radius:999px">Join Telebase — $10/month</a>
-      <span style="font-size:14px;font-weight:600;color:#ffedd5">One membership plan · Cancel anytime</span>
-    </p>
-    <form class="searchbar" id="heroSearchForm">
-      <div class="searchbox">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#78716c" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="heroSearch" type="search" placeholder="Search titles, directors, subjects… e.g. mafia, Bulls, Snowden" aria-label="Search documentaries" />
-        <button type="submit">Search</button>
-      </div>
-      <button class="btn-ghost" type="button" id="surpriseBtn">🎲 Surprise me</button>
-    </form>
-    <div class="hero-stats">
-      <div class="hstat"><b id="statTitles">20</b><span>titles in this first edition</span></div>
-      <div class="hstat"><b>7</b><span>categories to explore</span></div>
-      <div class="hstat"><b>7</b><span>Academy Award® winners</span></div>
-      <div class="hstat"><b>1969 → today</b><span>stories span five decades</span></div>
-    </div>
-  </div>
+<div class="controls"><input id="q" type="search" placeholder="Search comedy…" oninput="render()">
+<button class="surprise" onclick="surprise()">🎲 Surprise Me</button></div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<section class="spot"><h2>⭐ My List <span id="count"></span></h2>
+<p class="empty" id="listText">Nothing saved yet — tap “+ My List” on anything that makes you laugh.</p></section>
+<section class="spot" id="pricing"><h2>Telebase Membership — $10/month</h2>
+<p>One plan, billed monthly, cancel anytime. The full comedy catalog, all 7 categories, search, Surprise Me, and My List.</p>
+<p><strong>Subscribe · $10/mo</strong></p></section>
+<section class="spot"><h2>About this comedy interface</h2>
+<p>Telebase is a visual interface for comedy — a single, image-led home where stand-up specials, comedy films, sitcoms, sketch and improv, animated comedy, comedy legends, and late night are gathered in one place to browse, search, and save.</p></section>
 </div>
-
-<main class="wrap">
-
-  <section id="categories">
-    <div class="sec-head">
-      <div>
-        <h2>Browse by category</h2>
-        <p>Start with the shelves you asked for — then wander. Tap a category to filter the full catalog below.</p>
-      </div>
-    </div>
-    <div class="cats" id="catTiles"></div>
-  </section>
-
-  <section id="spotlight">
-    <div class="sec-head">
-      <div>
-        <h2>Spotlight</h2>
-        <p>Three essential starting points — a dynasty, a city at war with the mob, and a festival the world almost lost.</p>
-      </div>
-    </div>
-    <div class="spots">
-      <button class="spot" data-open="last-dance">
-        <img src="dynasty.jpg" alt="Illustration of a basketball team in red jerseys celebrating a championship under falling confetti and banners" />
-        <span class="s-body">
-          <span class="badge">Championship Teams</span>
-          <h3>The Last Dance</h3>
-          <p>Michael Jordan and the Chicago Bulls chase a sixth title in 1997–98, with never-before-seen footage from the final run of a dynasty.</p>
-          <span class="s-meta">2020 · 10 episodes · Dir. Jason Hehir →</span>
-        </span>
-      </button>
-      <button class="spot" data-open="fear-city">
-        <img src="noir.jpg" alt="Illustration of a rain-soaked 1970s New York street at night with vintage cars, neon, and figures in long coats" />
-        <span class="s-body">
-          <span class="badge">Racketeering</span>
-          <h3>Fear City: New York vs. the Mafia</h3>
-          <p>How the FBI took on all five Mafia families at once in the 1970s and '80s — wiretaps, informants, and the case that broke the Commission.</p>
-          <span class="s-meta">2020 · 3 episodes · Dir. Sam Hobkinson →</span>
-        </span>
-      </button>
-      <button class="spot" data-open="summer-of-soul">
-        <img src="stage.jpg" alt="Illustration of a singer silhouetted on an outdoor festival stage at sunset, framed by vinyl records and film cameras" />
-        <span class="s-body">
-          <span class="badge">Celebrities &amp; Icons</span>
-          <h3>Summer of Soul</h3>
-          <p>The 1969 Harlem Cultural Festival — Stevie Wonder, Nina Simone, Sly &amp; the Family Stone — filmed, shelved for 50 years, and finally seen.</p>
-          <span class="s-meta">2021 · 1h 58m · Dir. Questlove · Oscar® winner →</span>
-        </span>
-      </button>
-    </div>
-  </section>
-
-  <section id="browse">
-    <div class="sec-head">
-      <div>
-        <h2>The catalog</h2>
-        <p>Every title in this first edition of Telebase. Open any card for the story behind the film, and save picks to My List as you go.</p>
-      </div>
-    </div>
-    <div class="controls">
-      <div class="pills" id="pills" role="group" aria-label="Filter by category"></div>
-      <div class="controls-row">
-        <label for="sortSel">Sort</label>
-        <select id="sortSel">
-          <option value="featured">Featured first</option>
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
-          <option value="az">Title A–Z</option>
-          <option value="longest">Longest watch</option>
-        </select>
-        <button class="toggle" id="listToggle" aria-pressed="false">★ My List only</button>
-        <span class="resultline" id="resultLine"></span>
-      </div>
-    </div>
-    <div style="height:14px"></div>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section id="collections">
-    <div class="sec-head">
-      <div>
-        <h2>Collections — where to start</h2>
-        <p>Not sure what to watch first? These four shelves are the fastest way in.</p>
-      </div>
-    </div>
-    <div class="cols">
-      <button class="col-card" data-collection="Racketeering">
-        <h3>💼 Crime empires &amp; the takedowns</h3>
-        <p>Rackets, cartels, and the investigators who spent years building one case big enough to bring an empire down.</p>
-        <span class="titles">Fear City · Cocaine Cowboys · Whitey</span><br>
-        <span class="go">Browse racketeering →</span>
-      </button>
-      <button class="col-card" data-collection="Espionage">
-        <h3>🕵️ Spies, secrets &amp; surveillance</h3>
-        <p>Whistleblowers, cyber-weapons, and state doping programs — the hidden machinery of the modern world, on the record.</p>
-        <span class="titles">Citizenfour · Zero Days · Icarus</span><br>
-        <span class="go">Browse espionage →</span>
-      </button>
-      <button class="col-card" data-collection="Championship Teams">
-        <h3>🏆 Dynasties &amp; championship teams</h3>
-        <p>What it actually takes to win, again and again — inside the locker rooms of teams that defined their eras.</p>
-        <span class="titles">The Last Dance · Man in the Arena · The Fab Five</span><br>
-        <span class="go">Browse championship teams →</span>
-      </button>
-      <button class="col-card" data-collection="Celebrities & Icons">
-        <h3>🎤 Icons, up close</h3>
-        <p>Fame from the inside: lost tapes, final tours, and the performances that made legends — told by the people who were there.</p>
-        <span class="titles">Amy · The Beatles: Get Back · Summer of Soul · Won't You Be My Neighbor?</span><br>
-        <span class="go">Browse celebrities &amp; icons →</span>
-      </button>
-    </div>
-  </section>
-
-  <section id="pricing" aria-labelledby="pricing-heading">
-    <div class="sec-head">
-      <div>
-        <h2 id="pricing-heading">Subscribe to Telebase</h2>
-        <p>Telebase is a subscription business — one simple membership, paid directly to Telebase.</p>
-      </div>
-    </div>
-    <div class="pricing">
-      <div class="pricing-copy">
-        <h3>One place for every documentary</h3>
-        <p>Instead of hunting across different services, members get the whole Telebase catalog in one visual interface — organised by the stories you actually look for: crime empires and the cases that brought them down, spies and surveillance, dynasties and championship teams, and the icons who shaped culture.</p>
-        <p>Browse the shelves, search by title, director or subject, open a film for the story behind it, and save your picks to My List. New titles join the same shelves as the catalog grows — your membership covers all of it.</p>
-        <p><strong style="color:var(--ink)">No tiers, no add-ons.</strong> Just $10 a month for everything on Telebase.</p>
-      </div>
-      <div class="plan" aria-label="Telebase membership plan">
-        <span class="plan-label">Telebase Membership</span>
-        <div class="plan-price"><b>$10</b><span>/ month</span></div>
-        <p class="plan-note">Billed monthly. One plan for every member. Cancel anytime.</p>
-        <ul class="plan-list">
-          <li>Every documentary in the Telebase catalog</li>
-          <li>All 7 categories — Racketeering, Espionage, Sports, Championship Teams, Celebrities &amp; Icons, Nature &amp; Planet, and History &amp; Space</li>
-          <li>Spotlight picks and curated Collections to start from</li>
-          <li>My List — save titles and build your watchlist</li>
-          <li>Search by title, director, category or subject</li>
-          <li>New titles included as the catalog grows</li>
-        </ul>
-        <a class="plan-cta" href="#browse">See the titles included in membership</a>
-        <p class="plan-fine">Membership is $10/month. Browse the catalog above to see exactly what your subscription covers.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="about-seo" aria-labelledby="about-heading">
-    <div class="sec-head">
-      <div>
-        <h2 id="about-heading" style="font-size:clamp(22px,3.6vw,30px)">About this documentary interface</h2>
-      </div>
-    </div>
-    <p>Telebase is a visual interface for documentaries — a single, image-led home where films and series are presented with artwork, categories, and short story guides, so you can find a documentary by what it is about, not just by its title. Explore racketeering documentaries like <em>Fear City</em> and <em>Cocaine Cowboys</em>, espionage documentaries like <em>Citizenfour</em> and <em>Zero Days</em>, sports and championship-team stories like <em>The Last Dance</em>, <em>Senna</em> and <em>Man in the Arena</em>, and celebrity and icon portraits like <em>Amy</em>, <em>The Beatles: Get Back</em> and <em>Summer of Soul</em> — plus nature and history titles from <em>Planet Earth II</em> to <em>Apollo 11</em>.</p>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="f-title">Telebase — First Edition</div>
-    <p style="margin:8px 0 0;max-width:720px">Telebase is a subscription visual interface for every kind of documentary — <a href="#pricing" style="color:var(--accent);font-weight:700">membership is $10/month</a>. This edition opens with 20 landmark titles across racketeering, espionage, sports, championship teams, celebrities &amp; icons, nature, and history. Posters shown for spotlight titles are original Telebase illustrations; all titles, directors, and awards listed are the real films.</p>
-    <p style="margin:10px 0 0"><a href="#categories">Categories</a> · <a href="#spotlight">Spotlight</a> · <a href="#browse">Browse all documentaries</a> · <a href="#collections">Collections</a> · <a href="#pricing">Subscribe — $10/month</a></p>
-  </div>
-</footer>
-
-<dialog id="detailDlg" aria-labelledby="dlgTitle">
-  <div class="dlg-wrap">
-    <button class="dlg-close" id="dlgClose" aria-label="Close">✕</button>
-    <div id="dlgMedia"></div>
-    <div class="dlg-body">
-      <h3 id="dlgTitle"></h3>
-      <div class="dlg-meta" id="dlgMeta"></div>
-      <p id="dlgDesc"></p>
-      <p id="dlgWhy"></p>
-      <div class="dlg-actions">
-        <button class="btn-save" id="dlgSave">☆ Save to My List</button>
-        <button class="btn-detail" id="dlgMore">More like this</button>
-      </div>
-    </div>
-  </div>
-</dialog>
-
 <script>
-var DOCS = [
- {id:"last-dance", title:"The Last Dance", year:2020, cat:"Championship Teams", director:"Jason Hehir", runtime:"10 episodes", minutes:507, img:"dynasty.jpg", imgAlt:"Illustration of a basketball team in red jerseys celebrating a championship under confetti and banners", featured:true, award:"Emmy® Winner", desc:"The Chicago Bulls' 1997–98 season — a sixth championship run filmed by a crew given unprecedented access, intercut with the full arc of the dynasty.", why:"The definitive championship-team documentary: Jordan, Pippen, Rodman and Phil Jackson, with the tensions that made the winning possible — and ended it."},
- {id:"fear-city", title:"Fear City: New York vs. the Mafia", year:2020, cat:"Racketeering", director:"Sam Hobkinson", runtime:"3 episodes", minutes:184, img:"noir.jpg", imgAlt:"Illustration of a rain-soaked 1970s New York street at night with vintage cars and neon", featured:true, award:"", desc:"In the 1970s and '80s, five Mafia families ran a criminal empire inside New York. This is how federal agents used wiretaps and the RICO laws to take on all of them at once.", why:"Told by the agents and prosecutors who ran the case — the clearest map ever filmed of how racketeering actually worked, and how it fell."},
- {id:"citizenfour", title:"Citizenfour", year:2014, cat:"Espionage", director:"Laura Poitras", runtime:"1h 54m", minutes:114, award:"Oscar® Winner", desc:"Filmed in real time as Edward Snowden, in a Hong Kong hotel room, hands journalists the documents revealing global mass surveillance.", why:"History unfolding in front of the camera — few documentaries have ever been this close to the moment everything changed."},
- {id:"cocaine-cowboys", title:"Cocaine Cowboys", year:2006, cat:"Racketeering", director:"Billy Corben", runtime:"1h 58m", minutes:118, award:"", desc:"How traffickers, smugglers and hitmen turned Miami into the cocaine capital of America in the late 1970s and '80s — and the violence that followed the money.", why:"The smugglers and enforcers tell it themselves, in the definitive account of a city rebuilt by a criminal economy."},
- {id:"senna", title:"Senna", year:2010, cat:"Sports", director:"Asif Kapadia", runtime:"1h 46m", minutes:106, award:"BAFTA Winner", desc:"Ayrton Senna's Formula 1 career — the brilliance, the rivalry with Alain Prost, and the politics of the sport — built entirely from archive footage.", why:"No talking heads, no narrator: just Senna, the car, and the era, edited into one of the greatest sports films ever made."},
- {id:"amy", title:"Amy", year:2015, cat:"Celebrities & Icons", director:"Asif Kapadia", runtime:"2h 8m", minutes:128, award:"Oscar® Winner", desc:"Amy Winehouse in her own words and home videos — the talent, the fame machine, and the pressures that closed in around her.", why:"An intimate, devastating portrait that changed how music documentaries handle fame itself."},
- {id:"zero-days", title:"Zero Days", year:2016, cat:"Espionage", director:"Alex Gibney", runtime:"1h 56m", minutes:116, award:"", desc:"The story of Stuxnet — the computer worm built to sabotage Iran's nuclear program — and the secret cyber-war it started.", why:"Espionage for the digital age, pieced together from the officials who still aren't supposed to talk about it."},
- {id:"free-solo", title:"Free Solo", year:2018, cat:"Sports", director:"Jimmy Chin & Elizabeth Chai Vasarhelyi", runtime:"1h 40m", minutes:100, award:"Oscar® Winner", desc:"Alex Honnold attempts to climb El Capitan's 3,000-foot wall with no ropes — and the film crew wrestles with what it means to film it.", why:"Part athletic feat, part psychological portrait; the final 20 minutes are among the most tense ever put on film."},
- {id:"icarus", title:"Icarus", year:2017, cat:"Sports", director:"Bryan Fogel", runtime:"2h 1m", minutes:121, award:"Oscar® Winner", desc:"A filmmaker's experiment with performance-enhancing drugs leads him to the scientist at the center of Russia's state-sponsored doping program.", why:"Starts as a sports story and lands in geopolitics — a documentary that became part of the scandal it was exposing."},
- {id:"apollo-11", title:"Apollo 11", year:2019, cat:"History & Space", director:"Todd Douglas Miller", runtime:"1h 33m", minutes:93, award:"", desc:"The 1969 Moon landing rebuilt from newly unearthed 70mm film and 11,000 hours of audio — no narration, no interviews, just the mission.", why:"The closest thing to being in Mission Control in July 1969; the restored footage has to be seen to be believed."},
- {id:"octopus", title:"My Octopus Teacher", year:2020, cat:"Nature & Planet", director:"Pippa Ehrlich & James Reed", runtime:"1h 25m", minutes:85, award:"Oscar® Winner", desc:"A filmmaker free-dives daily in a South African kelp forest and forms an unlikely bond with a wild common octopus.", why:"A quiet, strange, moving film about attention and recovery — and an octopus who steals every scene."},
- {id:"13th", title:"13th", year:2016, cat:"History & Space", director:"Ava DuVernay", runtime:"1h 40m", minutes:100, award:"Emmy® Winner", desc:"From the 13th Amendment to the modern prison system, scholars and activists trace how slavery's abolition contained the seed of mass incarceration.", why:"A clear, rigorous argument built like a thriller — essential modern-history viewing."},
- {id:"get-back", title:"The Beatles: Get Back", year:2021, cat:"Celebrities & Icons", director:"Peter Jackson", runtime:"3 parts · 7h 48m", minutes:468, award:"Emmy® Winner", desc:"Sixty hours of restored 1969 footage: the Beatles writing an album in three weeks, ending with the rooftop concert on Savile Row.", why:"Watch songs being born in real time — the most intimate look at a legendary band at work that exists."},
- {id:"summer-of-soul", title:"Summer of Soul", year:2021, cat:"Celebrities & Icons", director:"Questlove", runtime:"1h 58m", minutes:118, img:"stage.jpg", imgAlt:"Illustration of a singer silhouetted on an outdoor festival stage at sunset", featured:true, award:"Oscar® Winner", desc:"The 1969 Harlem Cultural Festival drew 300,000 people — then the footage sat in a basement for 50 years while Woodstock took the glory.", why:"Stevie Wonder, Nina Simone, Mahalia Jackson at their peak, and the story of why this history was nearly erased."},
- {id:"oj", title:"O.J.: Made in America", year:2016, cat:"Sports", director:"Ezra Edelman", runtime:"5 parts · 7h 47m", minutes:467, award:"Oscar® Winner", desc:"O.J. Simpson's rise and fall set against Los Angeles, race, celebrity, and the American justice system across five decades.", why:"Frequently called the greatest documentary ever made — a sports story that becomes a portrait of a country."},
- {id:"wont-you", title:"Won't You Be My Neighbor?", year:2018, cat:"Celebrities & Icons", director:"Morgan Neville", runtime:"1h 34m", minutes:94, award:"", desc:"Fred Rogers and Mister Rogers' Neighborhood — how one man's radical kindness reshaped children's television.", why:"Warm without being soft: a portrait of conviction, craft, and what television can be for."},
- {id:"planet-earth", title:"Planet Earth II", year:2016, cat:"Nature & Planet", director:"BBC Studios · Narrated by David Attenborough", runtime:"6 episodes", minutes:360, award:"Emmy® Winner", desc:"Islands, mountains, jungles, deserts, grasslands and cities — animal life filmed with technology that didn't exist for the original series.", why:"The benchmark for nature filmmaking, from the iguana-versus-snakes sequence onward."},
- {id:"whitey", title:"Whitey: United States of America v. James J. Bulger", year:2014, cat:"Racketeering", director:"Joe Berlinger", runtime:"2h 9m", minutes:129, award:"", desc:"Mob boss Whitey Bulger ran Boston's underworld for decades while working as an FBI informant — his trial asks who was protecting whom.", why:"Racketeering and corruption in one story: the gangster and the agency that let him run."},
- {id:"man-in-arena", title:"Man in the Arena: Tom Brady", year:2021, cat:"Championship Teams", director:"Gotham Chopra & Erik LeDrew", runtime:"10 episodes", minutes:520, award:"", desc:"Tom Brady narrates each of his ten Super Bowl runs — the Patriots dynasty and the Tampa Bay finale — season by season.", why:"The championship-team story told by the quarterback himself, with the losses given as much weight as the rings."},
- {id:"fab-five", title:"The Fab Five", year:2011, cat:"Championship Teams", director:"Jason Hehir", runtime:"1h 47m", minutes:107, award:"", desc:"Michigan's 1991 freshman class — Chris Webber, Jalen Rose, Juwan Howard, Jimmy King and Ray Jackson — changed basketball culture forever.", why:"Baggy shorts, black socks, and a cultural earthquake: how five teenagers became the most influential team that never won the title."}
-];
-
-var CAT_INFO = [
- {name:"Racketeering", glyph:"💼", blurb:"Mafia families, cartels, mob bosses — and the RICO cases that brought them down.", img:"noir.jpg", imgAlt:"Illustration of a rain-soaked New York street at night"},
- {name:"Espionage", glyph:"🕵️", blurb:"Whistleblowers, cyber-weapons, and secrets states never meant you to see.", img:"noir.jpg", imgAlt:"Illustration of a rain-soaked street under surveillance cameras at night"},
- {name:"Sports", glyph:"🏅", blurb:"Senna, Honnold, doping scandals — obsession and greatness at full speed.", img:"hero.jpg", imgAlt:"Illustrated film frames of sport, cities, and space"},
- {name:"Championship Teams", glyph:"🏆", blurb:"Dynasties from the inside: the Bulls, the Patriots, and the Fab Five.", img:"dynasty.jpg", imgAlt:"Illustration of a basketball team celebrating a championship"},
- {name:"Celebrities & Icons", glyph:"🎤", blurb:"Amy, the Beatles, Fred Rogers — fame and genius, up close.", img:"stage.jpg", imgAlt:"Illustration of a singer on a festival stage at sunset"},
- {name:"Nature & Planet", glyph:"🌍", blurb:"Kelp forests, desert cities of animals, and the planet at its wildest.", img:null},
- {name:"History & Space", glyph:"🚀", blurb:"Moon landings and the long American story — told from the archive.", img:null}
-];
-var CAT_COLORS = {"Racketeering":"var(--c-racket)","Espionage":"var(--c-espion)","Sports":"var(--c-sports)","Championship Teams":"var(--c-champ)","Celebrities & Icons":"#4c1d95","Nature & Planet":"var(--c-nature)","History & Space":"var(--c-history)"};
-
-var state = { q:"", cat:"All", sort:"featured", listOnly:false };
-var myList = {}; // in-memory only for this session
-var currentDlgId = null;
-
-function $(id){ return document.getElementById(id); }
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
-function countCat(c){ return DOCS.filter(function(d){return d.cat===c;}).length; }
-
-function renderCats(){
-  var html = CAT_INFO.map(function(c){
-    var inner = c.img
-      ? '<img class="cat-img" src="'+c.img+'" alt="'+esc(c.imgAlt)+'" loading="lazy">'
-      : '';
-    return '<button class="cat'+(c.img?'':' type-only')+'" data-cat="'+esc(c.name)+'" aria-pressed="'+(state.cat===c.name)+'">'
-      + '<span class="count">'+countCat(c.name)+' titles</span>' + inner
-      + '<span class="cat-body" style="display:block">' + (c.img?'':'<span class="glyph" style="display:block">'+c.glyph+'</span>')
-      + '<h3>'+c.glyph+' '+esc(c.name)+'</h3><p>'+esc(c.blurb)+'</p></span></button>';
-  }).join("");
-  $("catTiles").innerHTML = html;
-  var tiles = $("catTiles").querySelectorAll("[data-cat]");
-  for (var i=0;i<tiles.length;i++){ tiles[i].addEventListener("click", function(){ setCat(this.getAttribute("data-cat"), true); }); }
-}
-
-function renderPills(){
-  var cats = ["All"].concat(CAT_INFO.map(function(c){return c.name;}));
-  $("pills").innerHTML = cats.map(function(c){
-    var n = c==="All" ? DOCS.length : countCat(c);
-    return '<button class="pill" data-pill="'+esc(c)+'" aria-pressed="'+(state.cat===c)+'">'+esc(c)+' · '+n+'</button>';
-  }).join("");
-  var ps = $("pills").querySelectorAll("[data-pill]");
-  for (var i=0;i<ps.length;i++){ ps[i].addEventListener("click", function(){ setCat(this.getAttribute("data-pill"), false); }); }
-}
-
-function setCat(c, scroll){
-  state.cat = (state.cat===c && c!=="All") ? "All" : c;
-  renderCats(); renderPills(); renderGrid();
-  if (scroll){ document.getElementById("browse").scrollIntoView({behavior:"smooth"}); }
-}
-
-function filtered(){
-  var q = state.q.trim().toLowerCase();
-  var out = DOCS.filter(function(d){
-    if (state.cat!=="All" && d.cat!==state.cat) return false;
-    if (state.listOnly && !myList[d.id]) return false;
-    if (q){
-      var hay = (d.title+" "+d.director+" "+d.cat+" "+d.desc).toLowerCase();
-      if (hay.indexOf(q)===-1) return false;
-    }
-    return true;
-  });
-  if (state.sort==="newest") out.sort(function(a,b){return b.year-a.year;});
-  else if (state.sort==="oldest") out.sort(function(a,b){return a.year-b.year;});
-  else if (state.sort==="az") out.sort(function(a,b){return a.title.localeCompare(b.title);});
-  else if (state.sort==="longest") out.sort(function(a,b){return b.minutes-a.minutes;});
-  else out.sort(function(a,b){return (b.featured?1:0)-(a.featured?1:0) || b.year-a.year;});
-  return out;
-}
-
-function posterHTML(d){
-  if (d.img){
-    return '<img src="'+d.img+'" alt="'+esc(d.imgAlt||d.title)+'" loading="lazy">'
-      + (d.award ? '<span class="award">'+esc(d.award)+'</span>' : '');
-  }
-  var initials = d.title.replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean).slice(0,2).map(function(w){return w[0];}).join("");
-  return '<span class="poster-art" style="background:linear-gradient(150deg, '+ "color-mix(in srgb, "+CAT_COLORS[d.cat]+" 62%, #000 8%)" +', '+CAT_COLORS[d.cat]+')">'
-    + '<span class="perf"></span>'
-    + '<span class="p-cat">'+esc(d.cat)+'</span>'
-    + '<span class="p-title">'+esc(d.title)+'</span>'
-    + '<span class="p-year">'+d.year+' · '+esc(d.runtime)+'</span></span>'
-    + (d.award ? '<span class="award">'+esc(d.award)+'</span>' : '');
-}
-
-function renderGrid(){
-  var list = filtered();
-  $("resultLine").textContent = list.length + (list.length===1 ? " title" : " titles")
-    + (state.cat!=="All" ? " in "+state.cat : "")
-    + (state.q ? ' for “'+state.q+'”' : "")
-    + (state.listOnly ? " · My List only" : "");
-  if (!list.length){
-    $("grid").innerHTML = '<div class="empty"><b>Nothing on this shelf yet</b>'
-      + (state.listOnly && !Object.keys(myList).length
-        ? 'Your list is empty for now — tap “☆ Save” on any title and it will show up here.'
-        : 'Try a different search or category — or clear the filters to see the whole catalog.')
-      + '<div style="margin-top:12px"><button class="pill" id="clearBtn">Show everything</button></div></div>';
-    var cb = $("clearBtn");
-    if (cb) cb.addEventListener("click", function(){ state.q=""; state.cat="All"; state.listOnly=false; $("listToggle").setAttribute("aria-pressed","false"); $("heroSearch").value=""; renderCats(); renderPills(); renderGrid(); });
-    return;
-  }
-  $("grid").innerHTML = list.map(function(d){
-    var saved = !!myList[d.id];
-    return '<article class="card">'
-      + '<button class="poster" data-open="'+d.id+'" aria-label="About '+esc(d.title)+'">'+posterHTML(d)+'</button>'
-      + '<div class="card-body"><h3>'+esc(d.title)+'</h3>'
-      + '<div class="meta">'+d.year+' · '+esc(d.runtime)+' · '+esc(d.cat)+'</div>'
-      + '<p class="desc">'+esc(d.desc)+'</p>'
-      + '<div class="card-actions"><button class="btn-detail" data-open="'+d.id+'">The story</button>'
-      + '<button class="btn-save" data-save="'+d.id+'" aria-pressed="'+saved+'">'+(saved?'★ Saved':'☆ Save')+'</button></div>'
-      + '</div></article>';
-  }).join("");
-  wireCards();
-}
-
-function wireCards(){
-  var opens = $("grid").querySelectorAll("[data-open]");
-  for (var i=0;i<opens.length;i++){ opens[i].addEventListener("click", function(){ openDetail(this.getAttribute("data-open")); }); }
-  var saves = $("grid").querySelectorAll("[data-save]");
-  for (var j=0;j<saves.length;j++){ saves[j].addEventListener("click", function(){ toggleSave(this.getAttribute("data-save")); }); }
-}
-
-function toggleSave(id){
-  if (myList[id]) delete myList[id]; else myList[id]=true;
-  var n = Object.keys(myList).length;
-  $("listCount").textContent = "★ My List · " + n;
-  renderGrid();
-  if (currentDlgId===id) syncDlgSave();
-}
-
-function openDetail(id){
-  var d = null;
-  for (var i=0;i<DOCS.length;i++) if (DOCS[i].id===id) d = DOCS[i];
-  if (!d) return;
-  currentDlgId = id;
-  $("dlgMedia").innerHTML = d.img
-    ? '<img class="dlg-img" src="'+d.img+'" alt="'+esc(d.imgAlt||d.title)+'">'
-    : '<div class="dlg-art" style="background:'+CAT_COLORS[d.cat]+'"><span class="p-title">'+esc(d.title)+'</span></div>';
-  $("dlgTitle").textContent = d.title;
-  $("dlgMeta").innerHTML = [d.year, d.runtime, d.cat, "Dir. "+d.director].concat(d.award?[d.award]:[]).map(function(x){return '<span class="chiplet">'+esc(x)+'</span>';}).join("");
-  $("dlgDesc").innerHTML = "<b>What it is.</b> " + esc(d.desc);
-  $("dlgWhy").innerHTML = "<b>Why watch it.</b> " + esc(d.why);
-  syncDlgSave();
-  var dlg = $("detailDlg");
-  if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open","");
-}
-function syncDlgSave(){
-  var saved = !!myList[currentDlgId];
-  var b = $("dlgSave");
-  b.textContent = saved ? "★ Saved to My List" : "☆ Save to My List";
-  b.setAttribute("aria-pressed", saved ? "true" : "false");
-}
-
-document.addEventListener("DOMContentLoaded", function(){
-  renderCats(); renderPills(); renderGrid();
-  $("statTitles").textContent = DOCS.length;
-
-  $("heroSearchForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    state.q = $("heroSearch").value;
-    renderGrid();
-    document.getElementById("browse").scrollIntoView({behavior:"smooth"});
-  });
-  $("heroSearch").addEventListener("input", function(){ state.q = this.value; renderGrid(); });
-
-  $("sortSel").addEventListener("change", function(){ state.sort = this.value; renderGrid(); });
-  $("listToggle").addEventListener("click", function(){
-    state.listOnly = !state.listOnly;
-    this.setAttribute("aria-pressed", state.listOnly ? "true" : "false");
-    renderGrid();
-  });
-  $("surpriseBtn").addEventListener("click", function(){
-    var pick = DOCS[Math.floor(Math.random()*DOCS.length)];
-    openDetail(pick.id);
-  });
-
-  var spots = document.querySelectorAll("[data-open]");
-  for (var i=0;i<spots.length;i++){
-    if (spots[i].closest("#grid")) continue;
-    spots[i].addEventListener("click", function(){ openDetail(this.getAttribute("data-open")); });
-  }
-  var cols = document.querySelectorAll("[data-collection]");
-  for (var j=0;j<cols.length;j++){ cols[j].addEventListener("click", function(){ setCat(this.getAttribute("data-collection"), true); }); }
-
-  $("dlgClose").addEventListener("click", function(){ $("detailDlg").close(); });
-  $("detailDlg").addEventListener("click", function(e){ if (e.target===this) this.close(); });
-  $("dlgSave").addEventListener("click", function(){ if (currentDlgId) toggleSave(currentDlgId); });
-  $("dlgMore").addEventListener("click", function(){
-    var d = null;
-    for (var i=0;i<DOCS.length;i++) if (DOCS[i].id===currentDlgId) d = DOCS[i];
-    $("detailDlg").close();
-    if (d){ state.cat = d.cat; renderCats(); renderPills(); renderGrid(); document.getElementById("browse").scrollIntoView({behavior:"smooth"}); }
-  });
-});
-</script>
-</body>
-</html>
+const TITLES=[
+["🎤","Stand-Up Specials","Eddie Murphy: Raw","The landmark 1987 special — bold, electric, still quoted today.","#ffe3e3"],
+["🎤","Stand-Up Specials","Dave Chappelle: Killin' Them Softly","The special that announced a generational voice.","#fff3bf"],
+["🎤","Stand-Up Specials","Richard Pryor: Live in Concert","The blueprint. Every stand-up after him studied this.","#ffe8cc"],
+["🎬","Comedy Films","Coming to America","A prince, a barbershop, and a dozen unforgettable characters.","#d3f9d8"],
+["🎬","Comedy Films","Friday","One day, one porch, endless lines people still repeat.","#e5dbff"],
+["🎬","Comedy Films","The Hangover","A Vegas morning-after mystery that defined a decade.","#c5f6fa"],
+["📺","Sitcoms","The Fresh Prince of Bel-Air","West Philadelphia to Bel-Air — heart and punchlines.","#fff3bf"],
+["📺","Sitcoms","Seinfeld","A show about nothing that became everything.","#ffe3e3"],
+["📺","Sitcoms","Martin","Big characters, bigger catchphrases.","#d0ebff"],
+["🎭","Sketch & Improv","In Living Color","The sketch show that launched a comedy generation.","#e5dbff"],
+["🎭","Sketch & Improv","Chappelle's Show","Sketch at its sharpest and most fearless.","#ffe8cc"],
+["🎭","Sketch & Improv","Key & Peele","Two masters of the perfectly built sketch.","#d3f9d8"],
+["🌀","Animated Comedy","The Boondocks","Satire with teeth, drawn like nothing else.","#c5f6fa"],
+["🌀","Animated Comedy","The Simpsons","Springfield — the longest-running joke in TV history.","#fff3bf"],
+["👑","Comedy Legends","The Bernie Mac Show","“America!” — a legend raising kids his way.","#ffe3e3"],
+["👑","Comedy Legends","Sanford and Son","Redd Foxx, a junkyard, and perfect timing.","#d0ebff"],
+["🌙","Late Night","The Tonight Show Starring Johnny Carson","The desk every host since has measured against.","#e5dbff"],
+["🌙","Late Night","Def Comedy Jam","The stage that broke a generation of stand-ups.","#ffe8cc"]];
+const CATS=["All",...new Set(TITLES.map(t=>t[1]))];
+let cat="All", saved=new Set();
+const chips=document.getElementById('chips');
+CATS.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='All'?' on':'');b.textContent=c;
+b.onclick=()=>{cat=c;[...chips.children].forEach(x=>x.classList.toggle('on',x.textContent===c));render()};chips.appendChild(b)});
+function render(){const q=document.getElementById('q').value.toLowerCase();
+const list=TITLES.filter(t=>(cat==='All'||t[1]===cat)&&(t[2]+t[1]+t[3]).toLowerCase().includes(q));
+document.getElementById('grid').innerHTML=list.length?list.map(t=>{const i=TITLES.indexOf(t);return `
+<article class="card"><div class="art" style="background:${t[4]}">${t[0]}</div><div class="body">
+<div class="cat">${t[1]}</div><h3>${t[2]}</h3><p class="desc">${t[3]}</p>
+<button class="add ${saved.has(i)?'saved':''}" onclick="toggleSave(${i})">${saved.has(i)?'✓ In My List':'+ My List'}</button>
+</div></article>`}).join(''):'<p class="empty">No matches — try another search.</p>';
+document.getElementById('count').textContent=saved.size?`(${saved.size})`:'';
+document.getElementById('listText').textContent=saved.size?[...saved].map(i=>TITLES[i][2]).join(' · ')
+:'Nothing saved yet — tap “+ My List” on anything that makes you laugh.';}
+function toggleSave(i){saved.has(i)?saved.delete(i):saved.add(i);render()}
+function surprise(){const t=TITLES[Math.floor(Math.random()*TITLES.length)];
+document.getElementById('q').value=t[2];cat='All';
+[...chips.children].forEach(x=>x.classList.toggle('on',x.textContent==='All'));render();
+window.scrollTo({top:document.getElementById('grid').offsetTop-20,behavior:'smooth'});}
+render();
+</script></body></html>
